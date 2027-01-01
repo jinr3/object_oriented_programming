@@ -55,6 +55,13 @@ public abstract class MenuItem {
     //Returns the final price of 1 unit. Each subclass calculates it in its own way (method overriding).
     public abstract double calculatePrice();
 
+    //ToFileString method
+    //Returns the shared details as text for the menu file. Each subclass adds its type and its own details.
+    //Example: F01,Roti Canai,1.80
+    public String toFileString() {
+        return String.format("%s,%s,%.2f", code, name, basePrice);
+    }
+
     //ToString method
     //Returns the item as one line of the menu: code, name and price.
     @Override
