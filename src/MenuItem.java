@@ -1,6 +1,6 @@
 /*
- A single food, drink or set meal sold by the stall.
- Parent Class for Food, Drink and SetMeal.
+ One item sold by the stall. It can be a food, a drink or a set meal.
+ Parent class of Food, Drink and SetMeal.
 */
 
 public abstract class MenuItem {
