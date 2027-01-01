@@ -1,4 +1,4 @@
- /*
+/*
   A drink sold by the stall.
   Child class of MenuItem. Can have an optional extra charge for larger size.
  */
@@ -33,6 +33,14 @@ public class Drink extends MenuItem {
     @Override
     public double calculatePrice() {
         return Math.round((getBasePrice() + sizeSurcharge) * 100) / 100.0;
+    }
+
+    //ToFileString method
+    //Format: DRINK,code,name,basePrice,sizeSurcharge
+    //Example: DRINK,D01,Teh Tarik,2.30,0.50
+    @Override
+    public String toFileString() {
+        return "DRINK," + super.toFileString() + "," + String.format("%.2f", sizeSurcharge);
     }
 
 }
