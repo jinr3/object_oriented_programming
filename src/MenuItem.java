@@ -5,7 +5,7 @@
 
 public abstract class MenuItem {
     //Attributes
-    private String code; //Example: F01. There is no setter because the code identifies the item
+    private String code; 
     private String name;
     private double basePrice;
 
