@@ -1,7 +1,7 @@
 /*
  A single food, drink or set meal sold by the stall.
  Parent Class for Food, Drink and SetMeal.
- */
+*/
 
 public abstract class MenuItem {
     //Attributes
