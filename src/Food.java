@@ -38,6 +38,14 @@ public class Food extends MenuItem {
         return Math.round((getBasePrice() - discount) * 100) / 100.0;
     }
 
+    //ToFileString method
+    //Format: FOOD,code,name,basePrice,promoPercent
+    //Example: FOOD,F02,Nasi Goreng,8.00,10.0
+    @Override
+    public String toFileString() {
+        return "FOOD," + super.toFileString() + "," + promoPercent;
+    }
+
     //ToString method
     //Adds the promo to the end of the line, only if there is one
     @Override
