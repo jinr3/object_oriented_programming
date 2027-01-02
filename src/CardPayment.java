@@ -24,6 +24,12 @@ public class CardPayment extends Payment {
         // 16 - 4 = 12, so it will return the last 4 digits of the card number 
     }
 
+    @Override
+    public boolean processPayment() {
+        // \\d{16} means exactly 16 digits
+        return super.processPayment() && cardNumber.matches("\\d{16}");
+    }
+
     //ToString method
     @Override
      public String getPaymentDetails() {

@@ -158,16 +158,16 @@ public class Order {
     //ToFileString method
     /*
      * Converts the order to one line of text to save in the order history file.
-     * Format: orderId|tableNumber|items|total|payment details
-     * Example: 12|5|F01 x 2, D01 x 1|21.50|Paid by cash: RM 30.00 | Change: RM 8.50
+     * Format: orderId,tableNumber,items,total,payment details
+     * Example: 12,5,F01 x 2 + D01 x 1,21.50,Paid by cash: RM 30.00 | Change: RM 8.50
      */
     public String toFileString() {
         String items = "";
         for (int i = 0; i < orderItems.size(); i++) {
             OrderItem orderItem = orderItems.get(i);
-            //Add a comma between items, but not before the first one
+            //Add a plus sign between items, but not before the first one
             if (i > 0) {
-                items += ", ";
+                items += " + ";
             }
             items += orderItem.getMenuItem().getCode() + " x " + orderItem.getQuantity();
         }
@@ -177,7 +177,7 @@ public class Order {
             paymentText = payment.getPaymentDetails();
         }
 
-        return String.format("%d|%d|%s|%.2f|%s",
+        return String.format("%d,%d,%s,%.2f,%s",
                 orderId, tableNumber, items, calculateTotal(), paymentText);
     }
 

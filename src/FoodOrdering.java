@@ -166,6 +166,11 @@ public class FoodOrdering {
             System.out.println("Quantity must be more than 0.");
             return;
         }
+        //Limit the quantity so the number does not get too big
+        if (quantity > 100) {
+            System.out.println("Quantity cannot be more than 100.");
+            return;
+        }
         
         //Valid item and quantity, add to order and show confirmation message.
         order.addItem(item, quantity);
@@ -198,6 +203,9 @@ public class FoodOrdering {
         int quantity = input.readInt("Enter new quantity: ");
         if (quantity <= 0) {
             System.out.println("Quantity must be more than 0.");
+        } 
+        else if (quantity > 100) {
+            System.out.println("Quantity cannot be more than 100.");
         } 
         else if (order.updateQuantity(code, quantity)) {
             System.out.println("Quantity updated.");
@@ -261,9 +269,9 @@ public class FoodOrdering {
             System.out.println("2. Credit card");
             System.out.println("3. E-wallet");
             System.out.println("0. Back");
-            int input = input.readInt("Enter input: ");
+            int choice = input.readInt("Enter input: ");
  
-            switch (input) {
+            switch (choice) {
                 case 1:
                     //Customer enters amount. 
                     //If amount is less than total, payment will fail and customer will have to try again or cancel the order.

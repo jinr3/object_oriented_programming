@@ -3,13 +3,13 @@
  * Inherits from the Payment class.
  */
 
-public class EwalletPayment extends Payment {
+public class EWalletPayment extends Payment {
     //Attributes
     private String provider; //Example: GrabPay, Touch n Go, MAE
     private String phoneNumber;
 
    //Constructor
-    public EwalletPayment(double amount, String provider, String phoneNumber) {
+    public EWalletPayment(double amount, String provider, String phoneNumber) {
         super(amount);
         this.provider = provider;
         this.phoneNumber = phoneNumber;
