@@ -181,7 +181,6 @@ public class FoodOrdering {
     private void removeFromOrder(Order order) {
         //Customer enters item code to remove from order. 
         //Convert to uppercase to match the menu item codes.
-        System.out.println("Enter item code to remove (e.g. F01): ");
         String code = input.readText("Enter item code to remove: ").toUpperCase();
         if (order.removeItem(code)) {
             //If found, remove and show confirmation message.
@@ -315,7 +314,7 @@ public class FoodOrdering {
             System.out.println("Wrong PIN. Attempts left: " + attemptsLeft);
         }
         //If limit is reached, show error message and return false to go back to main menu.
-        System.out.println("Limit reached. Closing program.");
+        System.out.println("Limit reached. Returning to main menu.");
         return false;
     }
  
@@ -387,7 +386,6 @@ public class FoodOrdering {
         //If type 1, admin enter price and set promo discount
         //If type 2, admin enter price and set size surcharge
         //If type 3, admin call createSetMeal()
-        System.out.println("Enter item name: ");
         String name = input.readItemName();
         MenuItem item;
         if (type == 1) {
@@ -447,7 +445,7 @@ public class FoodOrdering {
                 System.out.println(item.getName() + " added to the set.");
             }
 
-            itemCode = input.readText("Enter code of an item in the set (0 to finish : ").toUpperCase();
+            itemCode = input.readText("Enter code of an item in the set (0 to finish): ").toUpperCase();
         }
       
         if (itemCount == 0) {

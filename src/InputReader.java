@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 /*
  * Functions for reading input from the user. Keeps asking until the user enters valid input. 
- * Used by the MenuManager and OrderManager classes to read input from the user, ensuring user input is valid and preventing the program from crashing due to invalid input.
+ * Used by the FoodOrdering class to read input from the user, ensuring user input is valid and preventing the program from crashing due to invalid input.
  */
 public class InputReader {
     //Attributes
